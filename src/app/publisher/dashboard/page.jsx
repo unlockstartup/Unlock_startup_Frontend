@@ -275,10 +275,10 @@ const isServiceActive =
           <span className="pd__section-bar" />
           <span className="pd__section-label">Service Plans</span>
         </div>
-        {!isActive && (
+        {!isServiceActive && (
           <div className="pd__expired-badge">
             <span style={{ fontSize: "0.9rem" }}>⚠</span>
-            <span>Subscription expired — choose a plan to restore access</span>
+            <span>Service plan expired — choose a plan to restore access</span>
           </div>
         )}
       </div>

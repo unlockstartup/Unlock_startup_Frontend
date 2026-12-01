@@ -164,22 +164,20 @@ export default function ServiceListings() {
   }, []);
 
   /*  Plan guards  */
-  const subscriptionExpired = planInfo && planInfo.subscriptionStatus !== "active";
-  const serviceInactive     = planInfo && planInfo.servicePlanActive === false;
+  // Service listings depend only on the service plan (bought separately from the Startup plan)
+  const serviceInactive     = planInfo && (planInfo.servicePlanActive === false || !planInfo.serviceplan);
 
   // Check serviceplan expiry date from planInfo.serviceplan.expiryDate
   const servicePlanExpired  = planInfo && planInfo.serviceplan?.expiryDate
     && new Date(planInfo.serviceplan.expiryDate) < new Date();
 
-  const serviceLimitReached = planInfo && !subscriptionExpired && !serviceInactive && !servicePlanExpired
+  const serviceLimitReached = planInfo && !serviceInactive && !servicePlanExpired
     && planInfo.limits?.serviceListingLimit > 0
     && approvedCount >= planInfo.limits?.serviceListingLimit;
 
-  const addButtonDisabled = subscriptionExpired || serviceInactive || servicePlanExpired || serviceLimitReached;
+  const addButtonDisabled = serviceInactive || servicePlanExpired || serviceLimitReached;
 
-  const addLabel = subscriptionExpired
-    ? "Subscription Expired"
-    : serviceInactive
+  const addLabel = serviceInactive
     ? "Service Plan Required"
     : servicePlanExpired
     ? "Service Plan Expired"
@@ -369,8 +367,7 @@ export default function ServiceListings() {
             onClick={addButtonDisabled ? undefined : openCreate}
             disabled={addButtonDisabled}
             title={
-              subscriptionExpired  ? "Your subscription has expired."
-              : serviceInactive    ? "You need an active service plan."
+              serviceInactive      ? "You need an active service plan."
               : servicePlanExpired ? "Your service plan has expired."
               : serviceLimitReached ? `Limit of ${planInfo.limits.serviceListingLimit} reached`
               : ""
@@ -435,8 +432,7 @@ export default function ServiceListings() {
                 disabled={addButtonDisabled}
                 style={{ marginTop: "0.75rem" }}
               >
-                {subscriptionExpired  ? "Subscription Expired"
-                  : serviceInactive   ? "Service Plan Required"
+                {serviceInactive      ? "Service Plan Required"
                   : servicePlanExpired ? "Service Plan Expired"
                   : serviceLimitReached ? "Limit Reached"
                   : "+ Add Your First Service"}
