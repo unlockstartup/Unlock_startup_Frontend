@@ -11,7 +11,7 @@ const nextConfig = {
       },
 ],
   },
-  // Old /jobs/<_id> and /services/<_id> URLs -> new slug URLs
+  // Old /jobs/<_id>, /services/<_id> and /events/<_id> URLs -> new slug URLs
   async redirects() {
     return Object.entries(listingSlugs).flatMap(([type, slugs]) =>
       Object.entries(slugs).map(([id, slug]) => ({

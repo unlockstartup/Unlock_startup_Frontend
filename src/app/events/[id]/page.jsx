@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import ApplyModal from "@/components/uiElements/ApplyModal";
 import { TrackPublicAppyClick } from "@/app/apiServices/publicapi";
+import { getListingId } from "@/data/listingSlugs.mjs";
 
 export default function EventPage({ params }) {
   const [event, setEvent] = useState(null);
@@ -52,7 +53,7 @@ export default function EventPage({ params }) {
       try {
         const response = await api.get(`/api/publisher/dashboard/getapprovedevents`);
         const items = response.data?.items ?? [];
-        const raw = items.find((evt) => evt._id === id);
+        const raw = items.find((evt) => evt._id === getListingId("events", id));
         if (raw) {
           setEvent({
             id: raw._id,

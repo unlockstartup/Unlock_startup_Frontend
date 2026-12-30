@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Calendar, Clock, MapPin, Users, Tag, Wifi, MapPinned } from "lucide-react";
+import { getListingSlug } from "@/data/listingSlugs.mjs";
 
 const PURPLE = "rgb(232, 131, 58)";
 
@@ -8,6 +9,7 @@ function getInitial(name = "") {
 }
 
 export default function EventCard({ event, index }) {
+  const eventHref = `/events/${getListingSlug("events", event.slug) || event.slug}`;
   const regType = event.registrationType ?? "";
   const isOnline = event.eventFormat === "online";
   const formatLabel = isOnline ? "Online" : "In-Person";
@@ -74,7 +76,7 @@ const fmt = (d) =>
     >
       {/* Image */}
       <Link
-        href={`/events/${event.slug}`}
+        href={eventHref}
         style={{
           display: "block",
           width: "100%",
@@ -133,7 +135,7 @@ const fmt = (d) =>
         </p>
 
         {/* Title */}
-        <Link href={`/events/${event.slug}`} style={{ display: "block", marginBottom: "2px" }}>
+        <Link href={eventHref} style={{ display: "block", marginBottom: "2px" }}>
           <h5 style={{ fontSize: "20px", fontWeight: 700, lineHeight: "1.35", margin: 0, color: "#1a1a1a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {event.title}
           </h5>
@@ -198,7 +200,7 @@ const fmt = (d) =>
             {orgName}
           </span>
           <Link
-            href={`/events/${event.slug}`}
+            href={eventHref}
             style={{
               marginLeft: "auto",
               fontSize: "13px",

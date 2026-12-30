@@ -15,6 +15,9 @@ export const listingSlugs = {
     "6b0eaaab33ba17d6f8e85231": "digital-marketing-service",
     "6af6f6a423739c3269d17971": "professional-website-designing",
   },
+  events: {
+    "6b1ce2e62741c1f11c1956d2": "jimex-2027",
+  },
 };
 
 // _id -> slug (undefined when the listing has no custom URL)
