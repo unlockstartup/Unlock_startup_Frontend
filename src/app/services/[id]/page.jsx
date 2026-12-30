@@ -30,6 +30,7 @@ import {
 import ApplyModal from "@/components/uiElements/ApplyModal";
 import ProductCarousel from "@/components/uiElements/ProductCarousel";
 import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
+import { getListingId } from "@/data/listingSlugs.mjs";
 
 const toList = (str) => {
   if (!str) return [];
@@ -49,7 +50,8 @@ export default function ServicePage({ params }) {
 
   useEffect(() => {
     const fetchService = async () => {
-      const { id } = await params;
+      const { id: param } = await params;
+      const id = getListingId("services", param);
       setId(id);
       try {
         const res = await api.get(`/api/publisher/service-listings/${id}`);

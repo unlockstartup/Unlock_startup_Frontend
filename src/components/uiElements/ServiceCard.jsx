@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Clock, MapPin, Users, Tag, Building2, CheckCircle } from "lucide-react";
+import { getListingSlug } from "@/data/listingSlugs.mjs";
 
 const TEAL = "rgb(232, 131, 58)";
 const badgeStyle = { background: "#E1F5EE", color: "#0F6E56" };
@@ -11,6 +12,7 @@ function getInitial(name = "") {
 export default function ServiceCard({ service, index }) {
   const iconProps = { size: 13, strokeWidth: 2, color: TEAL, style: { flexShrink: 0 } };
 
+  const serviceHref = `/services/${getListingSlug("services", service?._id) || service?._id}`;
   const bannerUrl = service?.serviceImages?.[0]?.url || null;
 
   return (
@@ -26,7 +28,7 @@ export default function ServiceCard({ service, index }) {
       onMouseLeave={(e) => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
     >
       {/* Image */}
-      <Link href={`/services/${service?._id}`} style={{
+      <Link href={serviceHref} style={{
         display: "block", width: "100%", height: "220px", flexShrink: 0,
         overflow: "hidden", position: "relative", backgroundColor: "#1a1a2e",
       }}>
@@ -75,7 +77,7 @@ export default function ServiceCard({ service, index }) {
         </p>
 
         {/* Title */}
-        <Link href={`/services/${service?._id}`} style={{ display: "block", marginBottom: "2px" }}>
+        <Link href={serviceHref} style={{ display: "block", marginBottom: "2px" }}>
           <h5 style={{ fontSize: "20px", fontWeight: 700, lineHeight: "1.35", margin: 0, color: "#1a1a1a", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {service?.serviceTitle}
           </h5>
@@ -124,7 +126,7 @@ export default function ServiceCard({ service, index }) {
             {service?.brandName || service?.companyName}
           </span>
           <Link
-            href={`/services/${service?._id}`}
+            href={serviceHref}
             style={{
               marginLeft: "auto", fontSize: "13px", fontWeight: 700, color: "#fff",
               padding: "6px 20px", borderRadius: "30px", textDecoration: "none",

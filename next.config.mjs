@@ -1,3 +1,5 @@
+import { listingSlugs } from "./src/data/listingSlugs.mjs";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
  images: {
@@ -8,6 +10,16 @@ const nextConfig = {
         hostname: '**', 
       },
 ],
+  },
+  // Old /jobs/<_id> and /services/<_id> URLs -> new slug URLs
+  async redirects() {
+    return Object.entries(listingSlugs).flatMap(([type, slugs]) =>
+      Object.entries(slugs).map(([id, slug]) => ({
+        source: `/${type}/${id}`,
+        destination: `/${type}/${slug}`,
+        permanent: true,
+      }))
+    );
   },
 };
 

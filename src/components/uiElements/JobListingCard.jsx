@@ -7,10 +7,14 @@ import {
   ArrowRight,
   Building2,
 } from "lucide-react";
+import { getListingSlug } from "@/data/listingSlugs.mjs";
 
 export default function JobListingCard({ job }) {
   const logoUrl = job.companyLogo?.url;
-  const jobHref = `/jobs/${job._id}?title=${encodeURIComponent(job.title ?? "")}&company=${encodeURIComponent(job.companyName ?? "")}`;
+  const jobSlug = getListingSlug("jobs", job._id);
+  const jobHref = jobSlug
+    ? `/jobs/${jobSlug}`
+    : `/jobs/${job._id}?title=${encodeURIComponent(job.title ?? "")}&company=${encodeURIComponent(job.companyName ?? "")}`;
   const capitalize = (str) => str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
 
   const location = [job.jobLocationCity, job.jobLocationCountry]

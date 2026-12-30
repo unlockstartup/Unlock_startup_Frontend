@@ -1,3 +1,5 @@
+import { getListingSlug } from "@/data/listingSlugs.mjs";
+
 const SITE_URL = "https://www.unlockstartup.com";
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ||
@@ -66,7 +68,7 @@ async function fetchDynamicUrls({ basePath, endpoint, pick }) {
       .map((item) => {
         const modified = item.updatedAt || item.createdAt;
         return {
-          url: `${SITE_URL}${basePath}/${item._id}`,
+          url: `${SITE_URL}${basePath}/${getListingSlug(basePath.slice(1), item._id) || item._id}`,
           lastModified: modified ? new Date(modified) : new Date(),
           changeFrequency: "weekly",
           priority: 0.6,

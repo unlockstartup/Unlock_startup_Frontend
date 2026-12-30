@@ -16,6 +16,7 @@ import { useAuth } from "@/context/AuthContext";
 import ApplyModal from "@/components/uiElements/ApplyModal";
 import Breadcrumb from "@/components/breadcrumb/Breadcrumb";
 import { TrackPublicAppyClick } from "@/app/apiServices/publicapi";
+import { getListingId } from "@/data/listingSlugs.mjs";
 
 export default function Page() {
   const { id } = useParams();
@@ -29,7 +30,7 @@ export default function Page() {
       try {
         const res = await api.get("/api/publisher/jobs/sorted");
         const jobs = res.data?.jobs ?? [];
-        setJob(jobs.find((j) => String(j._id) === String(id)) ?? null);
+        setJob(jobs.find((j) => String(j._id) === getListingId("jobs", String(id))) ?? null);
       } catch (err) {
         console.error("Failed to fetch job:", err);
       } finally {
