@@ -131,7 +131,9 @@ export default function Page() {
     if (!user) return;
     TrackPublicAppyClick(job._id).catch(() => { });
     if (job.externalApplicationUrl && job.externalApplicationUrl !== "link") {
-      window.open(job.externalApplicationUrl, "_blank", "noopener,noreferrer");
+      // Repair links saved with a missing slash, e.g. "https:/example.com"
+      const applyUrl = job.externalApplicationUrl.trim().replace(/^(https?):\/*/i, "$1://");
+      window.open(applyUrl, "_blank", "noopener,noreferrer");
     } else {
       setModalOpen(true);
     }
@@ -483,6 +485,15 @@ export default function Page() {
               </a>
             )}
           </div>
+
+          <ApplyModal
+            isOpen={modalOpen}
+            onClose={() => setModalOpen(false)}
+            jobTitle={job.title}
+            companyName={job.companyName}
+            listingId={job._id}
+            listingType="job"
+          />
 
         </div>
       </div>

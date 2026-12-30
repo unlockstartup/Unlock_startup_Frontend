@@ -34,6 +34,7 @@ const TYPE_CONFIG = {
   investor: { ctaTitle: "Applying to",     submitLabel: "Submit Application" },
   event:    { ctaTitle: "Registering for", submitLabel: "Register Now" },
   services: { ctaTitle: "Enquiring about", submitLabel: "Send Enquiry" },
+  job:      { ctaTitle: "Applying to",     submitLabel: "Submit Application" },
 };
 
 const EMPTY_FORM = {
@@ -73,7 +74,7 @@ const ApplyModal = ({ isOpen, onClose, jobTitle, companyName, listingId, listing
     if (!form.email.trim() || !/\S+@\S+\.\S+/.test(form.email)) e.email = "Valid email required";
     if (!form.phone.trim()) e.phone = "Required";
 
-    if (listingType === "event") {
+    if (listingType === "event" || listingType === "job") {
       if (!form.organisation.trim()) e.organisation = "Required";
       if (!form.role.trim()) e.role = "Required";
       if (!form.location) e.location = "Required";
@@ -102,7 +103,7 @@ const ApplyModal = ({ isOpen, onClose, jobTitle, companyName, listingId, listing
       organisation: form.organisation,
     };
 
-    if (listingType === "event") {
+    if (listingType === "event" || listingType === "job") {
       return { ...base, orgType: form.orgType, role: form.role, location: form.location };
     }
     if (listingType === "investor") {
@@ -170,8 +171,8 @@ const ApplyModal = ({ isOpen, onClose, jobTitle, companyName, listingId, listing
           ) : (
             <div className="am-section">
 
-              {/* EVENT FORM */}
-              {listingType === "event" && (
+              {/* EVENT / JOB FORM */}
+              {(listingType === "event" || listingType === "job") && (
                 <div className="am-grid-2">
                   <Field label="Full Name *" icon={User} error={errors.fullName}>
                     <input className={`am-input${errors.fullName ? " am-input--err" : ""}`} placeholder="Full Name" value={form.fullName} onChange={set("fullName")} />
