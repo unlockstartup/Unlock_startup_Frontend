@@ -57,6 +57,7 @@ const jsonLd = {
         "A platform connecting startups, entrepreneurs, investors, job seekers, and businesses through competitions, events, jobs, products, and services.",
       sameAs: [
         "https://www.facebook.com/unlockstartup",
+        "https://www.instagram.com/unlockstartupindia",
         "https://www.linkedin.com/company/unlock-startup",
       ],
     },

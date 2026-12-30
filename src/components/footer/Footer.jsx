@@ -92,6 +92,12 @@ export default function Footer() {
   </li>
 
   <li>
+    <a href="https://www.instagram.com/unlockstartupindia" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <i className="bi bi-instagram"></i>
+    </a>
+  </li>
+
+  <li>
     <a href="https://www.linkedin.com/company/unlock-startup" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <i className="bi bi-linkedin"></i>
     </a>
